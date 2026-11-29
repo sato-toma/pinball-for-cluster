@@ -2,6 +2,9 @@
 /node_modules/
 npm-debug.log*
 
+# Local working files
+/.local/
+
 # Unity project generated files
 /UnityProject/[Ll]ibrary/
 /UnityProject/[Tt]emp/
