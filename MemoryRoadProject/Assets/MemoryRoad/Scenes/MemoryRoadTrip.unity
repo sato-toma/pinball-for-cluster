@@ -15,18 +15,18 @@ RenderSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 10
   m_Fog: 1
-  m_FogColor: {r: 0.72, g: 0.8, b: 0.86, a: 1}
+  m_FogColor: {r: 0.75, g: 0.7, b: 0.68, a: 1}
   m_FogMode: 1
   m_FogDensity: 0.01
   m_LinearFogStart: 115
   m_LinearFogEnd: 250
-  m_AmbientSkyColor: {r: 0.66, g: 0.77, b: 0.91, a: 1}
-  m_AmbientEquatorColor: {r: 0.69, g: 0.75, b: 0.67, a: 1}
-  m_AmbientGroundColor: {r: 0.3, g: 0.34, b: 0.3, a: 1}
+  m_AmbientSkyColor: {r: 0.58, g: 0.66, b: 0.8, a: 1}
+  m_AmbientEquatorColor: {r: 0.72, g: 0.68, b: 0.59, a: 1}
+  m_AmbientGroundColor: {r: 0.31, g: 0.3, b: 0.28, a: 1}
   m_AmbientIntensity: 1
   m_AmbientMode: 1
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
-  m_SkyboxMaterial: {fileID: 10304, guid: 0000000000000000f000000000000000, type: 0}
+  m_SkyboxMaterial: {fileID: 2100000, guid: 00c483307f361fa4ba320c814725862f, type: 2}
   m_HaloStrength: 0.5
   m_FlareStrength: 1
   m_FlareFadeSpeed: 3
@@ -37,7 +37,7 @@ RenderSettings:
   m_ReflectionBounces: 1
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
-  m_Sun: {fileID: 0}
+  m_Sun: {fileID: 109914270}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:

@@ -8,6 +8,8 @@ Independent Cluster Creator Kit Unity project for the `2026 Memory Road Trip` wo
 - Cluster Creator Kit `3.4.0`
 - Built-in Render Pipeline
 
+The world uses a Built-in Procedural skybox with a muted blue twilight canopy, a warm horizon and fog, and no visible sun disk. This shared atmosphere lets the seasonal landmarks and August fireworks keep their visual focus.
+
 Open this directory as the Unity project. The project keeps its own `Assets`, `Packages`, and `ProjectSettings`; generated Unity folders are excluded by this directory's `.gitignore`.
 
 The Cluster Creator Kit template asset contents are excluded from Git in both Unity projects; their Unity `.meta` files remain tracked. After cloning, run `.\scripts\restore-cluster-template-assets.ps1` from the repository root before opening either project. The script downloads the official template archive only when tracked template assets are missing and does not overwrite existing files or `.meta` files.
