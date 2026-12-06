@@ -43,3 +43,6 @@ npm-debug.log*
 /MemoryRoadProject/Assets/ClusterCreatorKitTemplate/**
 !/MemoryRoadProject/Assets/ClusterCreatorKitTemplate/**/
 !/MemoryRoadProject/Assets/ClusterCreatorKitTemplate/**/*.meta
+
+# Restore the Memory Road BGM on demand; keep its Unity metadata tracked.
+/MemoryRoadProject/Assets/MemoryRoad/Audio/BGM/449_BPM120.mp3

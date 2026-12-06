@@ -10,6 +10,8 @@ Independent Cluster Creator Kit Unity project for the `2026 Memory Road Trip` wo
 
 The world uses a Built-in Procedural skybox with a muted blue twilight canopy, a warm horizon and fog, and no visible sun disk. This shared atmosphere lets the seasonal landmarks and August fireworks keep their visual focus.
 
+The world BGM is BGMer's "イロドリストリート" (`449_BPM120.mp3`). BGMer permits use in games; credit is optional under its [terms](https://bgmer.net/terms/). The MP3 is excluded from Git while its Unity `.meta` file is tracked. From the repository root, run `npm run fetch:memory-road-bgm` to retrieve the single file only when it is missing. In the scene, it plays globally on entry through a looping 2D `AudioSource` at volume `0.5`.
+
 Open this directory as the Unity project. The project keeps its own `Assets`, `Packages`, and `ProjectSettings`; generated Unity folders are excluded by this directory's `.gitignore`.
 
 The Cluster Creator Kit template asset contents are excluded from Git in both Unity projects; their Unity `.meta` files remain tracked. After cloning, run `.\scripts\restore-cluster-template-assets.ps1` from the repository root before opening either project. The script downloads the official template archive only when tracked template assets are missing and does not overwrite existing files or `.meta` files.

@@ -6,6 +6,7 @@
   "scripts": {
     "mcp:blender": "node scripts/blender-mcp.mjs",
     "fetch:bgm": "node scripts/fetch-bgm.cjs",
+    "fetch:memory-road-bgm": "node scripts/fetch-memory-road-bgm.cjs",
     "fetch:cluster-script-api": "node scripts/fetch-cluster-script-api.cjs",
     "compile:clusterscripts": "tsc --project tsconfig.json",
     "minify:clusterscripts": "node scripts/minify-clusterscripts.cjs",
