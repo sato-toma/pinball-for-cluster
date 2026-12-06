@@ -16,15 +16,17 @@ The world scene is `Assets/MemoryRoad/Scenes/MemoryRoadTrip.unity`. It was creat
 
 The scenegraph package is resolved from the repository-level `tools/cck-scenegraph-tools` folder. This is shared development tooling; the new project does not depend on the original project's assets or settings.
 
+The Friends Cafe includes a small ClusterScript interaction: using its custom ring while another visitor is nearby briefly reveals a second, network-synchronized gold ring. The solo scene remains complete, and the script does not retain player names or visit history.
+
 ## Validation
 
 The generated scene, meshes, and materials are stored as project assets; the one-off Editor builder used during authoring is not included.
 
-Preflight checked on 2026-12-06:
+The initial scene passed preflight on 2026-12-06, before the Friends Cafe echo prototype was added:
 
 - The `cck-scenegraph-tools` World Upload Validator and CCK `VenueValidator` passed.
 - CCK generated local AssetBundles for Windows, macOS, iOS, and Android. No upload was sent.
 - The project uses the Built-in Render Pipeline and its Memory Road materials use Unity's built-in Standard shader.
 - Unity logged a LicensingClient validation/access-token warning, but resolved an active Unity Personal entitlement and completed the builds. It also logged unsupported URP MToon warnings from the imported CCK VRM package; those shaders are not referenced by the Memory Road scene.
 
-Play Mode, visual inspection, and runtime behavior on Cluster have not been verified. Uploading still requires signing in to Cluster and selecting a venue in the CCK window.
+The Friends Cafe echo passed JavaScript syntax and serialized scene-reference checks, but the updated scene has not yet been re-imported/exported by Unity or checked with the CCK analyzer. Play Mode, visual inspection, and runtime behavior on Cluster have not been verified. Uploading still requires signing in to Cluster and selecting a venue in the CCK window.
