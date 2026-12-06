@@ -19,9 +19,10 @@ Blender MCPの `create_fbx` は基本形状から新しい `.blend` と `.fbx` �
 git clone --recurse-submodules https://github.com/sato-toma/pinball-for-cluster.git
 cd pinball-for-cluster
 npm ci
+.\scripts\restore-cluster-template-assets.ps1
 ```
 
-Unity Editorを開く前に、[開発環境ガイド](./docs/development-setup.md)を確認してください。プロジェクトはUnity `6000.2.6f2`、Cluster Creator Kit `3.4.0` を基準にしています。UnityテンプレートのMinimal Sampleは `UnityProject/Assets/ClusterCreatorKitTemplate/Minimal/Scenes/MinimalSample.unity` です。
+Unity Editorを開く前に、[開発環境ガイド](./docs/development-setup.md)を確認してください。Cluster Creator Kitテンプレートのアセット本体はGit管理外で、UnityのGUIDを維持する`.meta`は管理対象です。上記スクリプトが必要なアセットだけ公式アーカイブから復元します。プロジェクトはUnity `6000.2.6f2`、Cluster Creator Kit `3.4.0` を基準にしています。UnityテンプレートのMinimal Sampleは `UnityProject/Assets/ClusterCreatorKitTemplate/Minimal/Scenes/MinimalSample.unity` です。
 
 ## 開発環境
 

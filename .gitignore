@@ -16,6 +16,9 @@ npm-debug.log*
 /UnityProject/Assets/Temp/
 /UnityProject/Assets/Temp.meta
 /UnityProject/Assets/Project/Bgm/460_BPM160.mp3
+/UnityProject/Assets/ClusterCreatorKitTemplate/**
+!UnityProject/Assets/ClusterCreatorKitTemplate/**/
+!UnityProject/Assets/ClusterCreatorKitTemplate/**/*.meta
 /UnityProject/.vs/
 /UnityProject/.gradle/
 /UnityProject/SceneGraph.generated.toml
@@ -35,3 +38,8 @@ npm-debug.log*
 /UnityProject/*.aab
 /UnityProject/*.unitypackage
 /UnityProject/crashlytics-build.properties
+
+# Restore CCK template assets from the official archive; retain Unity GUID metadata.
+/MemoryRoadProject/Assets/ClusterCreatorKitTemplate/**
+!/MemoryRoadProject/Assets/ClusterCreatorKitTemplate/**/
+!/MemoryRoadProject/Assets/ClusterCreatorKitTemplate/**/*.meta

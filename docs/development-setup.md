@@ -2,16 +2,17 @@
 
 ## Unityプロジェクト
 
-このリポジトリはCluster Creator Kitテンプレートを `UnityProject/` にGit管理しています。クローン後、Unityを開く前にリポジトリルートからサブモジュールを初期化してください。
+Cluster Creator Kitテンプレートのアセット本体は両UnityプロジェクトでGit管理外です。UnityのGUIDを保つ`.meta`ファイルはGit管理します。クローン後、Unityを開く前にリポジトリルートからサブモジュールを初期化し、アセットを復元してください。
 
 ```powershell
 git submodule update --init --recursive
 npm ci
+.\scripts\restore-cluster-template-assets.ps1
 ```
 
 新規クローン時は `git clone --recurse-submodules <repository-url>` でも取得できます。サブモジュールは親リポジトリで指定されたコミットに固定されます。Unity ExporterのPackage Manager参照は `tools/cck-scenegraph-tools/` を使用するため、未初期化の状態でUnityを開かないでください。
 
-公式[テンプレートアーカイブ](https://github.com/ClusterVR/ClusterCreatorKitTemplate/archive/master.zip)からの初期配置には `.\scripts\setup-cluster-template.ps1` も利用できます。通常のクローンではプロジェクトは取得済みなので不要です。スクリプトは既存プロジェクトを上書きしません。テンプレートの `master` は更新されるため、このスクリプトで再取得した内容はGit管理中のものと同一とは限りません。Asset、`.meta`、`Packages/`、`ProjectSettings/` はGit管理し、Unityの生成物はルートの `.gitignore` で除外します。
+`.\scripts\restore-cluster-template-assets.ps1` は公式[テンプレートアーカイブ](https://github.com/ClusterVR/ClusterCreatorKitTemplate/archive/master.zip)から、両プロジェクトで欠落しているテンプレートアセットだけを復元します。既存アセットや`.meta`は上書きせず、復元対象のGUIDが保持された`.meta`と一致しない場合は停止します。`master`は更新されるため、取得内容が当初のファイル内容と異なる可能性があります。新規にUnityProject全体を作る場合は `.\scripts\setup-cluster-template.ps1` も利用できます。このスクリプトは既存プロジェクトを上書きしません。
 
 テンプレートには複数のサンプルが含まれます。最小構成から始める場合は `Assets/ClusterCreatorKitTemplate/Minimal/Scenes/MinimalSample.unity` を開いてください。シーンの依存Assetを保つため、`UnityProject/Assets/ClusterCreatorKitTemplate/`以下を部分的に移動・削除しないでください。
 
