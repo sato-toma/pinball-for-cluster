@@ -39258,10 +39258,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e61061896c654489a41575fc291bf4a0, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: ClusterVR.CreatorKit.Item.Implements::ClusterVR.CreatorKit.Item.Implements.ScriptableItem
-  sourceCodeAsset: {fileID: 5022602860645237092, guid: 207e03618b2a448a86d9a1f0826cb18f, type: 3}
-  sourceCode:
+  sourceCodeAsset: {fileID: 5022602860645237092, guid: 207e03618b2a448a86d9a1f0826cb18f,
+    type: 3}
+  sourceCode: 
 --- !u!114 &710000000000000005
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -39272,7 +39273,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3977a5e65e72f4db4b85ddba10d48dd4, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: ClusterVR.CreatorKit.Item.Implements::ClusterVR.CreatorKit.Item.Implements.Item
   id:
     value: 5012704982000134701
