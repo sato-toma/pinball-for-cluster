@@ -3,7 +3,8 @@ $ErrorActionPreference = 'Stop'
 $repositoryRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $projectPaths = @(
     (Join-Path $repositoryRoot 'UnityProject'),
-    (Join-Path $repositoryRoot 'MemoryRoadProject')
+    (Join-Path $repositoryRoot 'MemoryRoadProject'),
+    (Join-Path $repositoryRoot 'LastSupperProject')
 )
 $templateRelativePath = 'Assets/ClusterCreatorKitTemplate'
 $templateUrl = 'https://github.com/ClusterVR/ClusterCreatorKitTemplate/archive/master.zip'
@@ -107,7 +108,7 @@ try {
         }
     }
 
-    Write-Output 'Missing template assets were restored in both Unity projects.'
+    Write-Output 'Missing template assets were restored in all Unity projects.'
 }
 finally {
     if (Test-Path -LiteralPath $workDirectory) {
