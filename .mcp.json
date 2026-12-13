@@ -7,7 +7,7 @@
         "scripts/blender-mcp.mjs"
       ],
       "env": {
-        "BLENDER_MCP_OUTPUT_DIR": "UnityProject/Assets/Generated/Blender"
+        "BLENDER_MCP_OUTPUT_DIR": "DiningRoomProject/Assets/Generated/Blender"
       }
     },
     "unity": {
@@ -16,7 +16,7 @@
       "args": [
         "mcp",
         "--project-path",
-        "UnityProject"
+        "DiningRoomProject"
       ]
     }
   }

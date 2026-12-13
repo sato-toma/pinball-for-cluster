@@ -4,7 +4,7 @@ $repositoryRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $projectPaths = @(
     (Join-Path $repositoryRoot 'UnityProject'),
     (Join-Path $repositoryRoot 'MemoryRoadProject'),
-    (Join-Path $repositoryRoot 'LastSupperProject')
+    (Join-Path $repositoryRoot 'DiningRoomProject')
 )
 $templateRelativePath = 'Assets/ClusterCreatorKitTemplate'
 $templateUrl = 'https://github.com/ClusterVR/ClusterCreatorKitTemplate/archive/master.zip'

@@ -6,7 +6,7 @@ Cluster向け3Dピンボールゲームワールドの開発リポジトリで�
 
 - `UnityProject/`: Cluster Creator Kitテンプレートを含むUnityプロジェクト。ゲーム固有のシーン、Prefab、アセットは `Assets/Project/` に追加します。
 - `MemoryRoadProject/`: 独立したClusterワールド「Memory Road」のUnityプロジェクト。
-- `LastSupperProject/`: 最後の晩餐を歩いて鑑賞するワールド用の独立したUnityプロジェクト。シーン制作はこれからです。
+- `DiningRoomProject/`: Cluster向けの一室型食堂ワールド「灯りのずれる食堂」用の独立したUnityプロジェクト。
 - `scripts/`: Blender MCPサーバー、ClusterScriptの型取得・ビルド、テンプレートセットアップ。
 - `tools/`: SceneGraph/ClusterScript解析ツールとBlender制作資料のGitサブモジュール。
 - `.agents/skills/`: Clusterワールド、Blender、ClusterScript制作のAgent Skills。

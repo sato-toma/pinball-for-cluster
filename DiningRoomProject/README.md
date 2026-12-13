@@ -1,6 +1,6 @@
-# The Last Supper
+# Dining Room World
 
-Independent Cluster Creator Kit Unity project for a walkable 3D interpretation of the Last Supper.
+Independent Cluster Creator Kit Unity project for an original, walkable single-room dining experience.
 
 ## Requirements
 
@@ -8,7 +8,7 @@ Independent Cluster Creator Kit Unity project for a walkable 3D interpretation o
 - Cluster Creator Kit `3.4.0`
 - Built-in Render Pipeline
 
-The planned experience reconstructs the composition of Leonardo da Vinci's *The Last Supper* as a space visitors can walk through and view in 3D. This project currently contains only the Unity and CCK setup; the scene and world assets have not been created yet.
+The planned world is a quiet, anime-inspired dining room where visitors discover subtle differences in light, height, orientation, and sound while walking around the room. It uses original characters and everyday tableware, without in-world explanatory text. The scene and world assets have not been created yet.
 
 Open this directory as a Unity project. Its `Assets`, `Packages`, and `ProjectSettings` are independent of the sibling projects. The scenegraph package is resolved from the repository-level `tools/cck-scenegraph-tools` folder.
 
