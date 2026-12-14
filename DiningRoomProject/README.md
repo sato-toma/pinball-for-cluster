@@ -8,7 +8,14 @@ Independent Cluster Creator Kit Unity project for an original, walkable single-r
 - Cluster Creator Kit `3.4.0`
 - Built-in Render Pipeline
 
-The planned world is a quiet, anime-inspired dining room where visitors discover subtle differences in light, height, orientation, and sound while walking around the room. It uses original characters and everyday tableware, without in-world explanatory text. The scene and world assets have not been created yet.
+The world is a quiet, anime-inspired dining room where visitors can walk around a long table and 13 original seated figures. The current scene includes the room shell, tableware, an entrance SpawnPoint, and the required DespawnHeight. It uses Built-in Standard materials and has no in-world explanatory text.
+
+## Current status
+
+- Open `Assets/DiningRoom.unity` to edit the world.
+- The scene is registered in Build Settings and passes the CCK `VenueValidator` and the repository's `WorldUploadValidator`.
+- The figures and environment are Unity primitive-based authored assets; final custom meshes, the planned proximity-triggered table sounds, and Cluster-client verification remain future work.
+- Passing the scene validators does not upload or publish the world. Use the CCK world-upload window after reviewing the scene and project in Unity.
 
 Open this directory as a Unity project. Its `Assets`, `Packages`, and `ProjectSettings` are independent of the sibling projects. The scenegraph package is resolved from the repository-level `tools/cck-scenegraph-tools` folder.
 

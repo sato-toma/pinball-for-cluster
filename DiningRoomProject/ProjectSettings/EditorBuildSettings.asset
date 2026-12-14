@@ -6,7 +6,7 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/MemoryRoad/Scenes/MemoryRoadTrip.unity
-    guid: 743031f384f4484082f1654af5cb16b9
+    path: Assets/DiningRoom.unity
+    guid: 274c38aeb6fcb6f4abdfebb875c0ce08
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0
