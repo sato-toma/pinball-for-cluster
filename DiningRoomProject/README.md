@@ -13,7 +13,7 @@ The world is a quiet, anime-inspired dining room where visitors can walk around 
 ## Current status
 
 - Open `Assets/DiningRoom.unity` to edit the world.
-- Open `Assets/LastSupper/Scenes/DiningRoom_CompositionStudy.unity` to review the unselected perspective-room comparison. It uses a 14 m-wide, 8 m-high room that narrows toward a 10.4 m-wide connected back wall, matching the table width. The walls have four 4 m-high side doors on each side, three 4 m-high back windows starting 2 m above the floor, and a 3-3-1-3-3 table composition contained inside the room.
+- Open `Assets/LastSupper/Scenes/DiningRoom_CompositionStudy.unity` to review the unselected perspective-room comparison. It uses a 14 m-wide, 8 m-high room that narrows toward a 10.4 m-wide connected back wall, matching the table width. The walls have four 4 m-high side doors on each side and a solid rear wall with three narrower floor-level windows, above 3-3-1-3-3 table composition.
 - The scene is registered in Build Settings and passes the CCK `VenueValidator` and the repository's `WorldUploadValidator`.
 - The figures and environment are Unity primitive-based authored assets; final custom meshes, the planned proximity-triggered table sounds, and Cluster-client verification remain future work.
 - Passing the scene validators does not upload or publish the world. Use the CCK world-upload window after reviewing the scene and project in Unity.
