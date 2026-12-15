@@ -13,6 +13,7 @@ The world is a quiet, anime-inspired dining room where visitors can walk around 
 ## Current status
 
 - Open `Assets/DiningRoom.unity` to edit the world.
+- Open `Assets/LastSupper/Scenes/DiningRoom_DepthStudy.unity` to review the unselected forced-depth comparison. It preserves the entrance view while extending the room toward the back wall from 6 m to 12 m.
 - The scene is registered in Build Settings and passes the CCK `VenueValidator` and the repository's `WorldUploadValidator`.
 - The figures and environment are Unity primitive-based authored assets; final custom meshes, the planned proximity-triggered table sounds, and Cluster-client verification remain future work.
 - Passing the scene validators does not upload or publish the world. Use the CCK world-upload window after reviewing the scene and project in Unity.
