@@ -24,21 +24,21 @@ The 13 figure roots are grouped `3 / 3 / 1 / 3 / 3` from left to right. Position
 
 | Figure | X (m) | Z (m) | Yaw | Pose emphasis |
 | --- | ---: | ---: | ---: | --- |
-| 01 | -4.65 | 0.75 | 28.0° | Leans and gestures toward 02-03 |
-| 02 | -4.05 | 0.95 | 22.0° | Turns toward the adjacent group |
-| 03 | -3.45 | 1.05 | 8.0° | Raises both hands near the chest |
-| 04 | -2.55 | 0.55 | 26.0° | Crouches forward and reaches toward the center |
-| 05 | -1.95 | 1.20 | 18.0° | Sits behind 04 and leans forward |
-| 06 | -1.35 | 0.70 | -20.0° | Tilts and gestures toward 05 |
+| 01 | -4.65 | 0.75 | -28.0° | Leans inward and raises one hand while the other rests near the table |
+| 02 | -4.15 | 1.15 | -18.0° | Sits behind 01 and gestures toward the adjacent group |
+| 03 | -3.60 | 0.85 | 8.0° | Raises both hands near the chest |
+| 04 | -2.65 | 0.55 | -24.0° | Leans forward and reaches toward the center |
+| 05 | -2.10 | 1.15 | -12.0° | Sits behind 04 with both hands raised |
+| 06 | -1.50 | 0.70 | 22.0° | Tilts toward 05 and gestures near the chest |
 | 07 | 0.00 | 1.30 | 0.0° | Faces forward with both arms spread over the table |
-| 08 | 1.35 | 0.70 | 20.0° | Raises one hand and turns toward the center |
-| 09 | 1.95 | 1.20 | -18.0° | Opens both arms toward the center |
-| 10 | 2.55 | 0.55 | -26.0° | Holds both hands close to the chest |
-| 11 | 3.45 | 1.05 | -8.0° | Extends the left arm toward the center |
-| 12 | 4.05 | 0.95 | -22.0° | Leans toward 13 |
-| 13 | 4.65 | 0.75 | -28.0° | Turns inward with one hand near the table |
+| 08 | 1.50 | 0.70 | -22.0° | Raises one hand and turns toward the center |
+| 09 | 2.10 | 1.15 | 12.0° | Opens both arms across the adjacent group |
+| 10 | 2.65 | 0.55 | 24.0° | Holds both hands close to the chest |
+| 11 | 3.60 | 0.85 | -8.0° | Extends the left arm toward the center |
+| 12 | 4.15 | 1.15 | 18.0° | Leans toward 13 with one hand raised |
+| 13 | 4.65 | 0.75 | 28.0° | Turns inward and reaches toward the table |
 
-The comparison captures are generated as `Assets/Temp/diningroom-a6-front.png`, `Assets/Temp/diningroom-a6-left.png`, and `Assets/Temp/diningroom-a6-right.png`. They are ignored temporary review files.
+The comparison captures are generated as `Assets/Temp/diningroom-a6-reference-front.png`, `Assets/Temp/diningroom-a6-reference-left.png`, and `Assets/Temp/diningroom-a6-reference-right.png`. They are ignored temporary review files.
 
 Open this directory as a Unity project. Its `Assets`, `Packages`, and `ProjectSettings` are independent of the sibling projects. The scenegraph package is resolved from the repository-level `tools/cck-scenegraph-tools` folder.
 
