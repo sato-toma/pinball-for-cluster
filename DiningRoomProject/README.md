@@ -13,10 +13,32 @@ The world is a quiet, anime-inspired dining room where visitors can walk around 
 ## Current status
 
 - Open `Assets/DiningRoom.unity` to edit the world.
-- Open `Assets/LastSupper/Scenes/DiningRoom_CompositionStudy.unity` to review the unselected perspective-room comparison. It uses a 14 m-wide, 8 m-high room that narrows toward a 10.4 m-wide connected back wall, matching the table width. The walls have four 4 m-high side doors on each side and a solid rear wall with three narrower floor-level windows, above 3-3-1-3-3 table composition.
+- Open `Assets/LastSupper/Scenes/DiningRoom_CompositionStudy.unity` to review the unselected perspective-room comparison. It uses a 14 m-wide, 8 m-high room that narrows toward a 10.4 m-wide connected back wall, matching the table width. The walls have five 4 m-high side doors on each side and a solid rear wall with three narrower floor-level windows, above the 3-3-1-3-3 table composition.
 - The scene is registered in Build Settings and passes the CCK `VenueValidator` and the repository's `WorldUploadValidator`.
 - The figures and environment are Unity primitive-based authored assets; final custom meshes, the planned proximity-triggered table sounds, and Cluster-client verification remain future work.
 - Passing the scene validators does not upload or publish the world. Use the CCK world-upload window after reviewing the scene and project in Unity.
+
+## Composition study figure coordinates
+
+The 13 figure roots are grouped `3 / 3 / 1 / 3 / 3` from left to right. Positions are local to `DiningRoom_World/Figures`, with Y fixed at `1.00 m`; yaw is the root rotation around Y.
+
+| Figure | X (m) | Z (m) | Yaw | Pose emphasis |
+| --- | ---: | ---: | ---: | --- |
+| 01 | -4.65 | 0.75 | 28.0° | Leans and gestures toward 02-03 |
+| 02 | -4.05 | 0.95 | 22.0° | Turns toward the adjacent group |
+| 03 | -3.45 | 1.05 | 8.0° | Raises both hands near the chest |
+| 04 | -2.55 | 0.55 | 26.0° | Crouches forward and reaches toward the center |
+| 05 | -1.95 | 1.20 | 18.0° | Sits behind 04 and leans forward |
+| 06 | -1.35 | 0.70 | -20.0° | Tilts and gestures toward 05 |
+| 07 | 0.00 | 1.30 | 0.0° | Faces forward with both arms spread over the table |
+| 08 | 1.35 | 0.70 | 20.0° | Raises one hand and turns toward the center |
+| 09 | 1.95 | 1.20 | -18.0° | Opens both arms toward the center |
+| 10 | 2.55 | 0.55 | -26.0° | Holds both hands close to the chest |
+| 11 | 3.45 | 1.05 | -8.0° | Extends the left arm toward the center |
+| 12 | 4.05 | 0.95 | -22.0° | Leans toward 13 |
+| 13 | 4.65 | 0.75 | -28.0° | Turns inward with one hand near the table |
+
+The comparison captures are generated as `Assets/Temp/diningroom-a6-front.png`, `Assets/Temp/diningroom-a6-left.png`, and `Assets/Temp/diningroom-a6-right.png`. They are ignored temporary review files.
 
 Open this directory as a Unity project. Its `Assets`, `Packages`, and `ProjectSettings` are independent of the sibling projects. The scenegraph package is resolved from the repository-level `tools/cck-scenegraph-tools` folder.
 
