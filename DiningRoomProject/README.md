@@ -24,7 +24,7 @@ The 13 figure roots are grouped `3 / 3 / 1 / 3 / 3` from left to right. Position
 
 | Figure | X (m) | Z (m) | Yaw | Pose emphasis |
 | --- | ---: | ---: | ---: | --- |
-| 01 | -4.65 | 0.75 | -28.0° | Leans inward and raises one hand while the other rests near the table |
+| 01 | -4.78 | 0.42 | -38.0° | Leans from the table end, places the outer hand at the table edge, and reaches the inner hand toward the adjacent place |
 | 02 | -4.15 | 1.15 | -18.0° | Sits behind 01 and gestures toward the adjacent group |
 | 03 | -3.60 | 0.85 | 8.0° | Raises both hands near the chest |
 | 04 | -2.65 | 0.55 | -24.0° | Leans forward and reaches toward the center |
