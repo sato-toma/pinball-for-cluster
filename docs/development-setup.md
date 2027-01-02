@@ -14,6 +14,107 @@ Unityを開く前にリポジトリルートで次を実行します。
 
 Unity Hubで `GentleBreezeProject` を開き、`Assets/ClusterCreatorKitTemplate/Minimal/Scenes/MinimalSample.unity` を `Assets/GentleBreeze.unity` として別名保存してから編集してください。公式の3フォルダー（`ClusterCreatorKitTemplate`、`ClusterGAMEWORLDCENTER`、`ClusterVR`）とその`.meta`、`Packages`、`ProjectSettings` などプロジェクト直下の `Assets` 以外はGit管理外です。独自の素材は `Assets/GentleBreeze/` などに置いてください。
 
+#### 再配布不可のVRMと派生アセット
+
+提供VRMの管理は [#71](https://github.com/sato-toma/pinball-for-cluster/issues/71) で進めます。元VRMと再配布不可の派生アセットは `GentleBreezeProject/Assets/TheSkirtInTheWind/Restricted/Macho/` に集約します。このフォルダーを含む `Restricted/` 配下では、アセット本体はGit管理外、対応する `.meta` はGit管理対象です。抽出したMesh・Texture・Material・モデル由来Prefabも同じ配下に置き、自作スカートや汎用スクリプトはその外に置いてください。
+
+Git除外は利用許可の代わりにはなりません。改変・固定NPCとしての表示・Clusterへのアップロード・クレジットの条件を確認してから取り込みます。VRM本体や制限付き派生物をIssue、Release、CI成果物に添付せず、署名付きダウンロードURLも公開・保存しないでください。
+
+`.meta` だけでは素材を復元できません。各開発環境で正規入手した同一のVRMを用意し、Unity Editorを閉じた状態で、リポジトリルートから固定パスへ配置します。以下のソースパスは自分のファイルに置き換えてください。
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$sourcePath = 'C:\path\to\Macho.vrm'
+$targetDirectory = Join-Path (Get-Location).Path 'GentleBreezeProject\Assets\TheSkirtInTheWind\Restricted\Macho'
+$targetPath = Join-Path $targetDirectory 'Macho.vrm'
+if (-not (Test-Path -LiteralPath $sourcePath -PathType Leaf)) {
+    throw 'The legally obtained source VRM is missing.'
+}
+$sourceHash = (Get-FileHash -LiteralPath $sourcePath -Algorithm SHA256).Hash
+if (Test-Path -LiteralPath $targetPath) {
+    if ((Get-FileHash -LiteralPath $targetPath -Algorithm SHA256).Hash -ne $sourceHash) {
+        throw 'The existing VRM differs from the source; restoration stopped without overwriting it.'
+    }
+}
+else {
+    New-Item -ItemType Directory -Path $targetDirectory -Force | Out-Null
+    Copy-Item -LiteralPath $sourcePath -Destination $targetPath
+    if ((Get-FileHash -LiteralPath $targetPath -Algorithm SHA256).Hash -ne $sourceHash) {
+        throw 'The restored VRM does not match the source.'
+    }
+}
+```
+
+この手順はローカルファイルを配置するだけで、VRM importerの導入や派生アセットの再生成は行いません。既存の `.meta` を上書き・削除・再作成しないでください。初回の `.meta` はUnityに生成させ、コミット前に埋め込み内容や非公開情報がないか確認します。再import時の派生アセットのGUID・参照維持は、importerを決定した後に別途検証します。
+
+Git除外と追跡状態は次で確認できます。最初のコマンドは本体の除外ルールを表示し、2つ目は対応 `.meta` が除外されなければ何も表示せず終了コード1になります。最後の一覧には制限付き本体が含まれず、追跡済みの `.meta` だけが含まれることを確認してください。
+
+```powershell
+git check-ignore -v --no-index -- GentleBreezeProject\Assets\TheSkirtInTheWind\Restricted\Macho\Macho.vrm
+git check-ignore --quiet --no-index -- GentleBreezeProject\Assets\TheSkirtInTheWind\Restricted\Macho\Macho.vrm.meta
+git ls-files -- GentleBreezeProject\Assets\TheSkirtInTheWind\Restricted
+```
+
+すでに追跡済みの本体は `.gitignore` を追加しても非追跡にはなりません。検出した場合は公開・コミットを止めて対処してください。
+
+#### UniVRM 0.131.5のセットアップとシーン配置
+
+提供モデルはVRM 0.xなので、[公式Release v0.131.5](https://github.com/vrm-c/UniVRM/releases/tag/v0.131.5) の **`UniVRM-0.131.5_0c9d.unitypackage`** を使用します。VRM 1.0用の `VRM-...unitypackage` やSamplesは不要です。[このタグのREADME](https://github.com/vrm-c/UniVRM/blob/v0.131.5/README.md) ではUnity 2022.3 LTS以降が対応範囲で、今回のUnity 6000.2.6f2はその範囲内です。ただしCCK 3.4.0との組み合わせでのコンパイル・実機動作は別途確認します。古いインストール記事ではなく、この固定Releaseの内容を優先してください。
+
+リポジトリルートでパッケージを取得し、公式Release assetのSHA-256と照合します。ダウンロード先はGit管理外の `.local/` で、Unityの `Assets/` には置きません。
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$downloadDirectory = Join-Path (Get-Location).Path '.local\downloads\univrm-0.131.5'
+$packagePath = Join-Path $downloadDirectory 'UniVRM-0.131.5_0c9d.unitypackage'
+New-Item -ItemType Directory -Path $downloadDirectory -Force | Out-Null
+if (-not (Test-Path -LiteralPath $packagePath -PathType Leaf)) {
+    gh release download v0.131.5 --repo vrm-c/UniVRM `
+        --pattern UniVRM-0.131.5_0c9d.unitypackage --dir $downloadDirectory
+    if ($LASTEXITCODE -ne 0) { throw 'UniVRM package download failed.' }
+}
+if ((Get-FileHash -LiteralPath $packagePath -Algorithm SHA256).Hash -ne `
+    'a1b882a27d0982300b341d429d297ec1b0a94215f038dd0d97fa39bad059ce34') {
+    throw 'UniVRM package SHA-256 does not match the pinned Release asset.'
+}
+```
+
+このパッケージには `Packages/com.vrmc.gltf` と `Packages/com.vrmc.univrm` が同梱されています。`Packages/` は現在Git管理外なので、クローン後は同じパッケージを再インポートします。UniVRMのMITライセンスと、提供モデルの利用条件は別です。
+
+人がUnity Editorで取り込む場合：
+
+1. Unity Hubから `GentleBreezeProject` を開き、既存のUniVRM／UniGLTFがないことをPackage Manager等で確認します。別バージョンがある場合は重複インポートせず、移行手順を先に決めてください。
+2. `Assets > Import Package > Custom Package...` から上記の `.unitypackage` を選び、同梱の2パッケージをインポートします。Package Managerの解決とスクリプトコンパイルを待ち、Consoleの新規・既存エラーを確認します。既存のCCKや `com.unity.ugui` を安易にダウングレードしないでください。
+3. モデルの利用許可確認後、前節の手順で `Assets/TheSkirtInTheWind/Restricted/Macho/Macho.vrm` を配置します。UniVRM 0.x importerは同じフォルダーに `Macho.prefab` を生成します。派生アセットも `Restricted/` 内にあることを確認します。
+4. **既存の `Assets/GentleBreeze.unity` を開き**、生成された `Macho.prefab` をHierarchyへドラッグします。Floor、SpawnPoint、DespawnHeight、Directional Lightを保持し、PrefabをUnpackしてシーンにモデル内容を展開しないでください。
+5. SpawnPoint付近を避けて仮配置し、RendererのBoundsと親Transform適用後の実寸・足元・床との干渉を確認します。Built-in互換のMToon等を使用し、ピンク表示やShaderエラーを解消します。URP／HDRPへ変更しません。
+6. Console、CCKの検証、Play Modeで表示を確認してからシーンを保存します。モデルが存在しない環境ではPrefab参照が欠落するため、Unityを開く前に同じ素材と派生アセットを復元します。
+7. コミット前に、シーンが外部Prefabへの参照だけを持ち、制限付きモデル内容を埋め込んでいないこと、本体がGitに含まれないこと、必要な `.meta` が保持されることを確認します。
+
+パッケージ取得・ハッシュ照合と、Unityインポート・シーン配置・CCK／実機確認は別の検証段階です。後者を実施するまではモデル配置完了と扱いません。
+
+#### GentleBreezeProjectのUnity MCP
+
+[`.mcp.json`](../.mcp.json) のUnityサーバーは `unity mcp --project-path GentleBreezeProject` を起動します。Blenderの出力先設定は変更していません。Unity Editorとの接続にはUnity CLIと、そのプロジェクトのPipelineパッケージが必要です。
+
+リポジトリルートからPipeline **1.2.0**を導入します。`--no-skill` は別のagent設定を追加しないための指定です。認証・利用規約・権限の確認が必要な場合は人が対応し、エラーを回避するための `--force` は使いません。
+
+```powershell
+unity pipeline install --project-path GentleBreezeProject --version 1.2.0 `
+    --no-skill --non-interactive --no-pager
+if ($LASTEXITCODE -ne 0) { throw 'Unity Pipeline installation failed.' }
+```
+
+導入後、人がUnity Hubから `GentleBreezeProject` を開き、パッケージ解決・コンパイル完了を待ちます。次で対象プロジェクトの接続状態を確認してください。
+
+```powershell
+unity status --project-path GentleBreezeProject --json --non-interactive --no-pager
+```
+
+VS CodeのMCP管理画面でUnityサーバーを再起動し、接続許可が必要なら承認します。設定ファイルの変更だけでは、すでに起動している旧サーバーの接続先は切り替わりません。接続後に公開されるツール一覧でパッケージ取り込み・Prefab配置・シーン保存・Console確認の対応を調べ、対応ツールがある範囲だけ自動化します。現在のセッションで利用できない操作は、上記の手動手順で行ってください。
+
+`Packages/manifest.json` などは現状Git管理外のため、クローン後はPipelineの導入も再実行します。Pipeline導入成功、Editorのready状態、MCPツール利用可能、Console／コンパイル成功を別々に確認してください。
+
 ### UnityProject・MemoryRoadProject・DiningRoomProject
 
 これらのプロジェクトではテンプレートのアセット本体はGit管理外ですが、UnityのGUIDを保つ`.meta`ファイルはGit管理します。クローン後、Unityを開く前にリポジトリルートからサブモジュールを初期化し、アセットを復元してください。
@@ -32,7 +133,7 @@ npm ci
 
 テンプレート配布元の`README.md`と`LICENSE.md`も `UnityProject/` に保持します。テンプレートは[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で提供されています。公式の導入記事は[テンプレートワールドの導入方法](https://creator.cluster.mu/2021/10/15/template-sample/)です。Unity EditorとCCKのバージョン要件は、取得したテンプレートの`README.md`を確認してください。
 
-`.mcp.json` のUnity MCP設定は `DiningRoomProject/` をUnityプロジェクトのルートとして起動します。`UnityProject/` を使う場合は、設定の `--project-path` を変更してください。
+`.mcp.json` のUnity MCP設定は `GentleBreezeProject/` をUnityプロジェクトのルートとして起動します。`DiningRoomProject/` や `UnityProject/` を使う場合は、設定の `--project-path` を変更し、そのプロジェクトを開いてUnityサーバーを再起動してください。
 
 ## Blender MCP
 

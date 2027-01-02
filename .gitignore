@@ -63,3 +63,8 @@ npm-debug.log*
 /GentleBreezeProject/Assets/ClusterVR.meta
 /GentleBreezeProject/Assets/Temp/
 /GentleBreezeProject/Assets/Temp.meta
+
+# Restore restricted model assets locally; retain Unity GUID metadata.
+/GentleBreezeProject/Assets/TheSkirtInTheWind/Restricted/**
+!/GentleBreezeProject/Assets/TheSkirtInTheWind/Restricted/**/
+!/GentleBreezeProject/Assets/TheSkirtInTheWind/Restricted/**/*.meta
