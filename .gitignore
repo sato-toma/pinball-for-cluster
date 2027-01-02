@@ -51,3 +51,15 @@ npm-debug.log*
 
 # Restore the Memory Road BGM on demand; keep its Unity metadata tracked.
 /MemoryRoadProject/Assets/MemoryRoad/Audio/BGM/449_BPM120.mp3
+
+# Rebuild the entire official template, including metadata, from the setup script.
+/GentleBreezeProject/*
+!/GentleBreezeProject/Assets/
+/GentleBreezeProject/Assets/ClusterCreatorKitTemplate/
+/GentleBreezeProject/Assets/ClusterCreatorKitTemplate.meta
+/GentleBreezeProject/Assets/ClusterGAMEWORLDCENTER/
+/GentleBreezeProject/Assets/ClusterGAMEWORLDCENTER.meta
+/GentleBreezeProject/Assets/ClusterVR/
+/GentleBreezeProject/Assets/ClusterVR.meta
+/GentleBreezeProject/Assets/Temp/
+/GentleBreezeProject/Assets/Temp.meta

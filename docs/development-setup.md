@@ -2,7 +2,21 @@
 
 ## Unityプロジェクト
 
-Cluster Creator Kitテンプレートのアセット本体は各UnityプロジェクトでGit管理外です。UnityのGUIDを保つ`.meta`ファイルはGit管理します。クローン後、Unityを開く前にリポジトリルートからサブモジュールを初期化し、アセットを復元してください。
+### A Gentle Breeze for the Skirt
+
+Unityを開く前にリポジトリルートで次を実行します。
+
+```powershell
+.\scripts\setup-cluster-template.ps1 -Project GentleBreezeProject
+```
+
+[公式テンプレート](https://codeload.github.com/ClusterVR/ClusterCreatorKitTemplate/zip/refs/heads/master)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）を取得して製品名と製品GUIDを設定します。`master` の内容は更新される場合があります。セットアップ済みなら再取得せず、既存ファイルと衝突する場合は上書きせず停止します。
+
+Unity Hubで `GentleBreezeProject` を開き、`Assets/ClusterCreatorKitTemplate/Minimal/Scenes/MinimalSample.unity` を `Assets/GentleBreeze.unity` として別名保存してから編集してください。公式の3フォルダー（`ClusterCreatorKitTemplate`、`ClusterGAMEWORLDCENTER`、`ClusterVR`）とその`.meta`、`Packages`、`ProjectSettings` などプロジェクト直下の `Assets` 以外はGit管理外です。独自の素材は `Assets/GentleBreeze/` などに置いてください。
+
+### UnityProject・MemoryRoadProject・DiningRoomProject
+
+これらのプロジェクトではテンプレートのアセット本体はGit管理外ですが、UnityのGUIDを保つ`.meta`ファイルはGit管理します。クローン後、Unityを開く前にリポジトリルートからサブモジュールを初期化し、アセットを復元してください。
 
 ```powershell
 git submodule update --init --recursive

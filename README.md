@@ -7,6 +7,7 @@ Cluster向け3Dピンボールゲームワールドの開発リポジトリで�
 - `UnityProject/`: Cluster Creator Kitテンプレートを含むUnityプロジェクト。ゲーム固有のシーン、Prefab、アセットは `Assets/Project/` に追加します。
 - `MemoryRoadProject/`: 独立したClusterワールド「Memory Road」のUnityプロジェクト。
 - `DiningRoomProject/`: Cluster向けの一室型食堂ワールド「灯りのずれる食堂」用の独立したUnityプロジェクト。
+- `GentleBreezeProject/`: 「A Gentle Breeze for the Skirt」用の独立したUnityプロジェクト。`.\scripts\setup-cluster-template.ps1 -Project GentleBreezeProject` で作成します。
 - `scripts/`: Blender MCPサーバー、ClusterScriptの型取得・ビルド、テンプレートセットアップ。
 - `tools/`: SceneGraph/ClusterScript解析ツールとBlender制作資料のGitサブモジュール。
 - `.agents/skills/`: Clusterワールド、Blender、ClusterScript制作のAgent Skills。
@@ -24,7 +25,7 @@ npm ci
 .\scripts\restore-cluster-template-assets.ps1
 ```
 
-Unity Editorを開く前に、[開発環境ガイド](./docs/development-setup.md)を確認してください。Cluster Creator Kitテンプレートのアセット本体はGit管理外で、UnityのGUIDを維持する`.meta`は管理対象です。上記スクリプトが必要なアセットだけ公式アーカイブから復元します。プロジェクトはUnity `6000.2.6f2`、Cluster Creator Kit `3.4.0` を基準にしています。UnityテンプレートのMinimal Sampleは `UnityProject/Assets/ClusterCreatorKitTemplate/Minimal/Scenes/MinimalSample.unity` です。
+Unity Editorを開く前に、[開発環境ガイド](./docs/development-setup.md)を確認してください。上記の復元スクリプトは既存3プロジェクトの`.meta`を維持して不足アセットを復元します。`GentleBreezeProject` は別途上記の作成コマンドでテンプレート全体を取得します。プロジェクトはUnity `6000.2.6f2`、Cluster Creator Kit `3.4.0` を基準にしています。UnityテンプレートのMinimal Sampleは `UnityProject/Assets/ClusterCreatorKitTemplate/Minimal/Scenes/MinimalSample.unity` です。
 
 ## 開発環境
 
