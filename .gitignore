@@ -55,6 +55,7 @@ npm-debug.log*
 # Rebuild the entire official template, including metadata, from the setup script.
 /GentleBreezeProject/*
 !/GentleBreezeProject/Assets/
+!/GentleBreezeProject/tsconfig.json
 /GentleBreezeProject/Assets/ClusterCreatorKitTemplate/
 /GentleBreezeProject/Assets/ClusterCreatorKitTemplate.meta
 /GentleBreezeProject/Assets/ClusterGAMEWORLDCENTER/
@@ -63,6 +64,7 @@ npm-debug.log*
 /GentleBreezeProject/Assets/ClusterVR.meta
 /GentleBreezeProject/Assets/Temp/
 /GentleBreezeProject/Assets/Temp.meta
+/GentleBreezeProject/Assets/TheSkirtInTheWind/Script/dist/*.js
 
 # Restore restricted model assets locally; retain Unity GUID metadata.
 /GentleBreezeProject/Assets/TheSkirtInTheWind/Restricted/**

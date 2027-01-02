@@ -10,7 +10,10 @@
     "fetch:cluster-script-api": "node scripts/fetch-cluster-script-api.cjs",
     "compile:clusterscripts": "tsc --project tsconfig.json",
     "minify:clusterscripts": "node scripts/minify-clusterscripts.cjs",
-    "build:clusterscripts": "npm run fetch:cluster-script-api && npm run compile:clusterscripts && npm run minify:clusterscripts"
+    "build:clusterscripts": "npm run fetch:cluster-script-api && npm run compile:clusterscripts && npm run minify:clusterscripts",
+    "typecheck:gentlebreeze": "tsc --project GentleBreezeProject/tsconfig.json --noEmit",
+    "build:gentlebreeze": "npm run typecheck:gentlebreeze && esbuild GentleBreezeProject/Assets/TheSkirtInTheWind/Script/src/ProbeBoth.ts GentleBreezeProject/Assets/TheSkirtInTheWind/Script/src/ProbeDamage.ts GentleBreezeProject/Assets/TheSkirtInTheWind/Script/src/ProbeTransform.ts GentleBreezeProject/Assets/TheSkirtInTheWind/Script/src/ProbeReceiver.ts --bundle --format=esm --target=es2020 --outdir=GentleBreezeProject/Assets/TheSkirtInTheWind/Script/dist",
+    "test:gentlebreeze": "npm run build:gentlebreeze && node --test tests/gentlebreeze-probe.test.cjs"
   },
   "engines": {
     "node": ">=20"

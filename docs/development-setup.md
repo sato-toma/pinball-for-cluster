@@ -115,6 +115,24 @@ VS CodeのMCP管理画面でUnityサーバーを再起動し、接続許可が�
 
 `Packages/manifest.json` などは現状Git管理外のため、クローン後はPipelineの導入も再実行します。Pipeline導入成功、Editorのready状態、MCPツール利用可能、Console／コンパイル成功を別々に確認してください。
 
+#### 通信検証用ClusterScript
+
+[#69](https://github.com/sato-toma/pinball-for-cluster/issues/69) の検証用アイテムは `GentleBreeze.unity` の `ProtocolProbes` にあります。Unityを開く前にVRMとUniVRMを復元し、リポジトリルートで次を実行してください。
+
+```powershell
+npm ci
+npm run fetch:cluster-script-api
+npm run test:gentlebreeze
+```
+
+型定義は `node_modules/` に置きます。型検査の設定は `GentleBreezeProject/tsconfig.json` です。エディタも同じ設定を参照します。`test:gentlebreeze` は型検査とJavaScriptの生成後、送信内容と受信ログをローカルの模擬環境でテストします。生成のみの場合は `npm run build:gentlebreeze` を実行します。生成した `Script/dist/*.js` はGit管理外で、対応する `.meta` は追跡します。再生成時に `.meta` を削除・上書きしないでください。既存のUnityProject向けビルドは変更していません。
+
+`$.onInteract`、`$.onReceive` などのコールバックは、ヘルパー関数内ではなく各エントリースクリプトのルートで登録します。共通処理は関数に分け、コールバックから呼び出します。出力JavaScriptでも登録がルートに残るよう、`esm` 形式でバンドルします。
+
+Cluster上で `ProbeBoth`、`ProbeDamage`、`ProbeTransform` にそれぞれインタラクトすると、順に両メッセージ、数値damageのみ、位置・回転のみを送ります。`ProbeReceiver` は受信メッセージと送信元をClusterScriptログに出力します。3つの送信元は異なるItemなので、送信元別の対応を確認するときは区別してください。連打はせず、ログで送信・受信を確認します。ワールドプレビューではClusterScriptは実行されません。
+
+これは通信観測用の最小構成です。Cluster上では3種類の送受信と送信元IDを確認済みです。位置・回転の入力検証、送信元別キャッシュ・期限切れ、風への応答、オーナー移行はまだ検証していません。テスト成功やCCKの静的検証成功は、Cluster上の実行成功を意味しません。
+
 ### UnityProject・MemoryRoadProject・DiningRoomProject
 
 これらのプロジェクトではテンプレートのアセット本体はGit管理外ですが、UnityのGUIDを保つ`.meta`ファイルはGit管理します。クローン後、Unityを開く前にリポジトリルートからサブモジュールを初期化し、アセットを復元してください。

@@ -1,0 +1,8 @@
+{
+  "extends": "../scripts/cluster-script-tsconfig.json",
+  "compilerOptions": {
+    "rootDir": "Assets/TheSkirtInTheWind/Script/src",
+    "outDir": "Assets/TheSkirtInTheWind/Script/dist"
+  },
+  "include": ["Assets/TheSkirtInTheWind/Script/src/**/*.ts"]
+}
